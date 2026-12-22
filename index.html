@@ -252,17 +252,17 @@ git status</pre>
   <ol class="etapes">
     <li><p>Affichez l'historique complet&nbsp;:</p>
       <pre class="cmd" data-id="p2-a">git log</pre>
-      <pre class="sortie">commit ec03d3ae1321ca63a3e4dd2fc86deb34a0bc19ee (HEAD -&gt; main)
+      <pre class="sortie">commit a48e922574b7dfc1bca72aff094ec96782c557fb (HEAD -&gt; main)
 Author: Prénom Nom &lt;prenom.nom@example.org&gt;
-Date:   Tue Dec 22 19:27:19 2026 +0000
+Date:   Tue Dec 22 19:52:50 2026 +0000
 
     Ajoute l'encadré de Une souris verte
 …</pre>
       <p>Le plus récent est en haut&nbsp;: c'est votre dernier commit, avec votre nom. Faites défiler avec les flèches, et quittez avec <kbd>q</kbd>.</p></li>
     <li><p>Affichez la version courte, une ligne par commit&nbsp;:</p>
       <pre class="cmd" data-id="p2-b">git log --oneline</pre>
-      <pre class="sortie graphe-texte">ec03d3a (HEAD -&gt; main) Ajoute l'encadré de Une souris verte
-87f4c33 Ajoute Une souris verte
+      <pre class="sortie graphe-texte">a48e922 (HEAD -&gt; main) Ajoute l'encadré de Une souris verte
+11d833b Ajoute Une souris verte
 3e1d35f (origin/main, origin/HEAD) Simplifie le README
 0059b28 Ajoute le deuxième couplet de Il pleut, il pleut, bergère
 ece9c4c Corrige l'époque de Il pleut, il pleut, bergère
@@ -664,13 +664,25 @@ git tag</pre>
       <p>Supprimer un tag ne touche pas au commit&nbsp;: seule l'étiquette disparaît.</p></li>
   </ol>
 
-  <h3><span class="type pratique">Pratique moins guidée</span>Un point de retour</h3>
-  <p>Avant la mission finale, posez un tag <strong>léger</strong> nommé <code>avant-mission</code> sur le commit où vous êtes. Il vous permettra d'y revenir si la mission tourne mal.</p>
-  <p class="verif"><strong>Réussi si&nbsp;:</strong> <code>git tag</code> liste <code>avant-mission</code> et <code>v1.0</code>, et <code>git log --oneline</code> les montre tous les deux sur le commit du haut.</p>
+  <h3><span class="type pratique">Pratique moins guidée</span>Un tag pour la souris verte</h3>
+  <ol class="etapes">
+    <li><p>Posez un tag <strong>léger</strong> nommé <code>souris</code> sur le commit où la souris verte est entrée dans le recueil («&nbsp;Ajoute Une souris verte&nbsp;»).</p></li>
+    <li><p>Servez-vous de ce tag pour aller voir le recueil tel qu'il était à ce commit, puis revenez au présent.</p></li>
+  </ol>
+  <div class="verif"><strong>Réussi si&nbsp;:</strong>
+    <ul>
+      <li><code>git tag</code> liste <code>souris</code> et <code>v1.0</code>&nbsp;;</li>
+      <li><code>git log --oneline</code> affiche <code>tag: souris</code> à côté de «&nbsp;Ajoute Une souris verte&nbsp;»&nbsp;;</li>
+      <li><code>git status</code> commence par <code>On branch main</code>.</li>
+    </ul>
+  </div>
   <details class="solution"><summary>Voir une solution</summary>
-    <pre class="sol" data-id="p6-s">git tag avant-mission
-git tag
-git log --oneline</pre>
+    <pre class="sol" data-id="p6-s">git log --oneline
+git tag souris IDENTIFIANT
+git switch --detach souris
+git switch main
+git tag</pre>
+    <p><code>IDENTIFIANT</code> est celui de <strong>votre</strong> commit «&nbsp;Ajoute Une souris verte&nbsp;»&nbsp;: il est différent pour chacun. À ce commit, le sommaire a déjà six comptines, mais la fiche de la souris verte n'a qu'un couplet et pas d'encadré, et les titres sont encore dans la police manuscrite.</p>
   </details>
 
   <!-- ============ 7 ============ -->
@@ -684,7 +696,7 @@ git log --oneline</pre>
     <li><p>Vérifiez que votre correction ne change <strong>qu'une seule ligne, dans un seul fichier</strong>.</p></li>
     <li><p>Posez sur le commit de correction un tag annoté <code>v1.1</code>, avec le message «&nbsp;Recueil corrigé&nbsp;».</p></li>
   </ol>
-  <p class="attention"><strong>Fausse route&nbsp;?</strong> <code>git reset --hard avant-mission</code> vous ramène au début de la mission. Ce que vous avez fait depuis est perdu&nbsp;: c'est le but.</p>
+  <p class="attention"><strong>Fausse route&nbsp;?</strong> <code>git reset --hard v1.0</code> vous ramène au début de la mission&nbsp;: le tag <code>v1.0</code> est sur le commit où elle commence. Ce que vous avez fait depuis est perdu&nbsp;: c'est le but.</p>
   <div class="verif"><strong>Réussi si&nbsp;:</strong>
     <ul>
       <li>la fiche ne se contredit plus, et elle a toujours ses deux couplets&nbsp;;</li>
