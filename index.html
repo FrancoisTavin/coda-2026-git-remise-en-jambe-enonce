@@ -252,17 +252,17 @@ git status</pre>
   <ol class="etapes">
     <li><p>Affichez l'historique complet&nbsp;:</p>
       <pre class="cmd" data-id="p2-a">git log</pre>
-      <pre class="sortie">commit 95cee9691ff35be9f8c1488d9977a446c57a20a2 (HEAD -&gt; main)
+      <pre class="sortie">commit 65c950650ea66f92a8a57a59db8ef45d5c1996dc (HEAD -&gt; main)
 Author: Prénom Nom &lt;prenom.nom@example.org&gt;
-Date:   Tue Dec 22 18:44:43 2026 +0000
+Date:   Tue Dec 22 19:19:41 2026 +0000
 
     Ajoute l'encadré de Une souris verte
 …</pre>
       <p>Le plus récent est en haut&nbsp;: c'est votre dernier commit, avec votre nom. Faites défiler avec les flèches, et quittez avec <kbd>q</kbd>.</p></li>
     <li><p>Affichez la version courte, une ligne par commit&nbsp;:</p>
       <pre class="cmd" data-id="p2-b">git log --oneline</pre>
-      <pre class="sortie graphe-texte">95cee96 (HEAD -&gt; main) Ajoute l'encadré de Une souris verte
-2cc51c9 Ajoute Une souris verte
+      <pre class="sortie graphe-texte">65c9506 (HEAD -&gt; main) Ajoute l'encadré de Une souris verte
+d4be50e Ajoute Une souris verte
 3e1d35f (origin/main, origin/HEAD) Simplifie le README
 0059b28 Ajoute le deuxième couplet de Il pleut, il pleut, bergère
 ece9c4c Corrige l'époque de Il pleut, il pleut, bergère
@@ -476,7 +476,7 @@ git diff HEAD~1 HEAD</pre>
 
   <h3><span class="type pratique">Pratique guidée</span>Abandonner une modification</h3>
   <ol class="etapes">
-    <li><p>Faites une fausse manœuvre&nbsp;: dans <code>comptines/au-clair-de-la-lune.html</code>, supprimez tout le deuxième couplet (du <code>&lt;p class="couplet"&gt;</code> au <code>&lt;/p&gt;</code>), enregistrez et rechargez la page dans le navigateur.</p>
+    <li><p>Faites une fausse manœuvre, cette fois dans <strong>une autre comptine</strong>&nbsp;: dans <code>comptines/au-clair-de-la-lune.html</code>, supprimez tout le deuxième couplet (du <code>&lt;p class="couplet"&gt;</code> au <code>&lt;/p&gt;</code>), enregistrez et rechargez la page dans le navigateur.</p>
       <pre class="cmd" data-id="p4-d">git status
 git diff</pre>
       <p>Le diff montre les lignes supprimées, en <code>-</code>.</p></li>
