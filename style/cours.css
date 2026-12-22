@@ -1,0 +1,467 @@
+/* Énoncés du cours Git avancé : compléments à pense-bete.css (à charger après) */
+.page.cours {
+  max-width: 900px;
+}
+
+.cours h2 {
+  font-size: 1.4rem;
+  margin-top: 38px;
+}
+
+.cours h3 {
+  font-size: 1.1rem;
+  margin: 22px 0 6px;
+  break-after: avoid;
+}
+
+.cours .fiche h3 {
+  margin-top: 0;
+}
+
+.cours pre {
+  font-size: .9rem;
+  padding: 9px 12px;
+  break-inside: avoid;
+}
+
+.cours p, .cours li {
+  line-height: 1.55;
+}
+
+.accueil {
+  font-size: .92rem;
+  margin-bottom: 8px;
+}
+
+a {
+  color: var(--accent);
+}
+
+.duree {
+  float: right;
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--gris);
+  padding-top: 6px;
+}
+
+.type {
+  display: inline-block;
+  font-size: .75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  margin-right: 6px;
+  border-radius: 4px;
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+  vertical-align: middle;
+}
+
+.type.pratique {
+  background: var(--accent);
+  color: #fff;
+}
+
+a.btn-imprimer {
+  flex: none;
+}
+
+/* Avertissement au début de chaque module */
+.avertissement {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 18px 0;
+  padding: 14px 20px;
+  background: #fff6d6;
+  border: 3px solid #e0a400;
+  border-radius: 8px;
+  break-inside: avoid;
+}
+
+.avertissement svg {
+  flex: none;
+  width: 92px;
+  height: auto;
+}
+
+.avertissement .titre {
+  margin-top: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* Étapes numérotées */
+ol.etapes {
+  list-style: none;
+  counter-reset: e;
+  padding: 0;
+  margin: 10px 0;
+}
+
+ol.etapes > li {
+  counter-increment: e;
+  position: relative;
+  padding: 2px 0 12px 42px;
+}
+
+ol.etapes > li::before {
+  content: counter(e);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent-clair);
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+  text-align: center;
+  line-height: 25px;
+}
+
+ol.etapes > li > p:first-child {
+  margin-top: 2px;
+}
+
+/* Ce que Git affiche */
+pre.sortie {
+  background: #fff;
+  border: 1px solid var(--filet);
+  border-left: 3px solid var(--gris);
+}
+
+pre.sortie::before {
+  content: "Git affiche";
+  display: block;
+  font-family: var(--police);
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--gris);
+}
+
+pre.fichier::before {
+  content: "Dans le fichier";
+}
+
+pre.resultat::before {
+  content: "Résultat attendu dans le fichier";
+  display: block;
+  font-family: var(--police);
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+pre.remplace::before {
+  content: "Nouvelle ligne";
+  display: block;
+  font-family: var(--police);
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+pre.liste::before {
+  content: "Liste à obtenir dans l'éditeur";
+  display: block;
+  font-family: var(--police);
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+pre.message::before {
+  content: "Message à écrire";
+  display: block;
+  font-family: var(--police);
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+pre.objectif::before {
+  content: "Objectif";
+  display: block;
+  font-family: var(--police);
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+pre.ajout::before {
+  content: "À ajouter dans le fichier";
+  display: block;
+  font-family: var(--police);
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.cours pre.graphe-texte {
+  line-height: 1.35;
+  font-size: .8rem;
+}
+
+.cours pre.serre {
+  font-size: .74rem;
+}
+
+.verif {
+  border-left: 4px solid var(--vert);
+  background: #eef8f0;
+  padding: 6px 12px;
+  border-radius: 4px;
+  margin: 8px 0;
+  break-inside: avoid;
+}
+
+.info {
+  border-left: 4px solid var(--accent);
+  background: var(--accent-clair);
+  padding: 6px 12px;
+  border-radius: 4px;
+  margin: 8px 0;
+  break-inside: avoid;
+}
+
+.cours .attention {
+  margin: 8px 0;
+  padding: 6px 12px;
+}
+
+/* Panneau « sens interdit » (module 7 : pas de fork) */
+.panneau-stop {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 18px 0;
+  padding: 14px 20px;
+  background: #fdecee;
+  border: 3px solid #c8102e;
+  border-radius: 8px;
+  break-inside: avoid;
+}
+
+.panneau-stop svg {
+  flex: none;
+  width: 80px;
+  height: auto;
+}
+
+.panneau-stop .titre {
+  margin-top: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #c8102e;
+}
+
+.panneau-stop.petit {
+  padding: 8px 14px;
+  gap: 14px;
+  margin: 8px 0;
+}
+
+.panneau-stop.petit svg {
+  width: 40px;
+}
+
+.panneau-stop.petit p {
+  margin: 0;
+}
+
+pre.nouveau::before {
+  content: "Nouveau fichier : contenu complet";
+  display: block;
+  font-family: var(--police);
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* Rôles en binôme */
+.qui {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 7px;
+  margin-right: 4px;
+  border-radius: 4px;
+  font-size: .8rem;
+  font-weight: 700;
+  text-align: center;
+  color: #fff;
+  vertical-align: 1px;
+}
+
+.qui.a {
+  background: #1f6fb2;
+}
+
+.qui.b {
+  background: #c2571a;
+}
+
+.qui.ab {
+  background: var(--gris);
+}
+
+/* Bonus pour les plus rapides */
+.type.bonus {
+  background: #6d3f9c;
+  border-color: #6d3f9c;
+  color: #fff;
+}
+
+.bonus-info {
+  border-left: 4px solid #6d3f9c;
+  background: #f4eefa;
+  padding: 6px 12px;
+  border-radius: 4px;
+  margin: 8px 0;
+  break-inside: avoid;
+}
+
+/* Schémas */
+.cours .schema svg {
+  width: 100%;
+  max-width: 420px;
+}
+
+.cours .schema.large svg {
+  max-width: 700px;
+}
+
+.cours .fiche .schema {
+  margin: 8px 0;
+}
+
+svg .etq-b {
+  fill: #6d3f9c;
+}
+
+svg .tige {
+  stroke: var(--gris);
+  stroke-width: 1.5;
+}
+
+svg .fleche-head {
+  stroke: var(--rouge);
+  stroke-width: 2;
+}
+
+/* Révision : solutions repliées à l'écran, absentes du PDF */
+.rappel pre {
+  margin: 6px 0 2px;
+}
+
+.revoir {
+  color: var(--gris);
+  font-size: .92rem;
+}
+
+.solution {
+  margin: 10px 0;
+  border: 1.5px solid var(--accent);
+  border-radius: 8px;
+  padding: 8px 14px;
+}
+
+.solution summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.solutions-en-ligne {
+  display: none;
+}
+
+/* Pense-bête n°2 */
+.pb2 .grille .fiche .schema svg {
+  max-width: 330px;
+}
+
+.pb2 .fiche .commandes {
+  margin: 6px 0;
+}
+
+ol.pb-etapes {
+  margin: 6px 0 0;
+  padding-left: 22px;
+}
+
+ol.pb-etapes li {
+  margin: 2px 0;
+}
+
+/* Page d'accueil */
+.liste-modules {
+  list-style: none;
+  padding: 0;
+}
+
+.liste-modules li {
+  border: 1px solid var(--filet);
+  border-radius: 8px;
+  background: var(--fond-carte);
+  padding: 12px 16px;
+  margin: 10px 0;
+}
+
+.liste-modules a {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+@media print {
+  .tete-ex {
+    break-inside: avoid;
+  }
+
+  .solution {
+    display: none;
+  }
+
+  .solutions-en-ligne {
+    display: block;
+    border: 1.5px solid var(--accent);
+    border-radius: 8px;
+    padding: 6px 12px;
+  }
+
+  .commandes {
+    break-inside: avoid;
+  }
+
+  .cours h2 + p {
+    break-after: avoid;
+  }
+
+  .cours h2 {
+    margin-top: 20px;
+  }
+
+  .cours pre {
+    font-size: .82rem;
+  }
+
+  ol.etapes > li {
+    padding-bottom: 7px;
+    break-inside: avoid;
+  }
+
+  .cours .schema svg {
+    max-width: 330px;
+  }
+
+  .cours .schema.large svg {
+    max-width: 560px;
+  }
+}
+
+@media print, (min-width: 721px) {
+  .cours p code, .cours li code, .commandes code {
+    white-space: nowrap;
+  }
+}

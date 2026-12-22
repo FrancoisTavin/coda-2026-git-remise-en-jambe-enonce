@@ -1,0 +1,26 @@
+/* Compléments propres à la remise en jambe (après pense-bete.css et cours.css) */
+
+svg .etq-o {
+  fill: #5b6675;
+}
+
+.fr {
+  color: var(--gris);
+  font-size: .85rem;
+  font-style: italic;
+}
+
+.sommaire-parties td:last-child,
+.sommaire-parties th:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.cours .fiche ul {
+  margin: 4px 0;
+  padding-left: 20px;
+}
+
+.cours h3 .type {
+  margin-right: 8px;
+}

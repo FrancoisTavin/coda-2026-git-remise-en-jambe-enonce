@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Remise en jambe Git</title>
+  <link rel="stylesheet" href="style/pense-bete.css">
+  <link rel="stylesheet" href="style/cours.css">
+  <link rel="stylesheet" href="style/remise.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="pointe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b6e6e"/></marker>
+    <marker id="pointe-grise" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+    <marker id="pointe-rouge" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker>
+  </defs>
+</svg>
+
+<main class="page cours">
+  <header class="entete">
+    <div>
+      <h1>Remise en jambe Git</h1>
+      <p>Revoir les bases de l'automne sur un recueil de comptines&nbsp;: enregistrer, lire l'historique, comparer, corriger, voyager, marquer</p>
+    </div>
+    <a class="btn-imprimer" href="pdf/remise-en-jambe.pdf" target="_blank" rel="noopener">Télécharger le PDF</a>
+  </header>
+
+  <p><strong>Travail individuel, à faire avant la formation, en 3&nbsp;heures environ</strong> (en une ou plusieurs fois). Vous partez d'un petit site déjà commencé, et vous le faites évoluer en revoyant les commandes vues à l'automne. Tout se passe sur votre machine&nbsp;: on ne renvoie <strong>rien</strong> sur GitHub.</p>
+  <p>Chaque partie commence par un <strong>rappel de cours</strong>, puis une <strong>pratique guidée</strong>, puis une pratique <strong>moins guidée</strong>, où c'est à vous de choisir les commandes. Dans les commandes, remplacez ce qui est écrit en <code>MAJUSCULES</code>.</p>
+  <p class="info"><strong>Gardez votre pense-bête sous la main&nbsp;:</strong> <a href="pense-bete-automne.html">le pense-bête n°1</a> (<a href="pdf/pense-bete-git-1.pdf">en PDF</a>) résume toutes les commandes revues ici.</p>
+  <p class="solutions-en-ligne"><strong>Les solutions ne sont pas dans ce PDF.</strong> Elles sont dans la version en ligne, sous chaque pratique moins guidée&nbsp;: <strong>francoistavin.github.io/coda-2026-git-remise-en-jambe-enonce</strong></p>
+
+  <div class="avertissement">
+    <svg viewBox="0 0 100 90" role="img" aria-label="Attention">
+      <path d="M50 6 L95 84 H5 Z" fill="#ffc928" stroke="#1c2430" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M45 32 H55 L53 58 H47 Z" fill="#1c2430"/>
+      <circle cx="50" cy="69" r="5" fill="#1c2430"/>
+    </svg>
+    <div>
+      <p class="titre">Ne recopiez pas les commandes à la chaîne !</p>
+      <p>Les parties guidées ne servent à rien si vous enchaînez les commandes sans réfléchir. <strong>Pour chaque commande :</strong></p>
+      <ul>
+        <li><strong>avant</strong> de la lancer, demandez-vous ce qu'elle va faire ;</li>
+        <li><strong>après</strong>, lisez ce que Git affiche et constatez ce qui a changé.</li>
+      </ul>
+      <p>Les durées indiquées comprennent ce temps de réflexion : prenez-le.</p>
+    </div>
+  </div>
+
+  <table class="sommaire-parties">
+    <tr><th>Partie</th><th>Ce que vous revoyez</th><th>Durée</th></tr>
+    <tr><td>0. Se préparer</td><td><code>git clone</code></td><td>10 min</td></tr>
+    <tr><td>1. Où vivent mes fichiers&nbsp;?</td><td><code>git status</code>, <code>git add</code>, <code>git commit</code></td><td>30 min</td></tr>
+    <tr><td>2. Lire l'historique</td><td><code>git log</code>, <code>HEAD</code>, <code>origin/main</code></td><td>20 min</td></tr>
+    <tr><td>3. Comparer</td><td><code>git diff</code> et ses résumés</td><td>20 min</td></tr>
+    <tr><td>4. Corriger</td><td><code>--amend</code>, <code>restore</code>, <code>revert</code>, <code>reset</code></td><td>35 min</td></tr>
+    <tr><td>5. Voyager dans l'historique</td><td><code>switch --detach</code>, <code>restore --source</code></td><td>20 min</td></tr>
+    <tr><td>6. Les tags</td><td><code>git tag</code></td><td>15 min</td></tr>
+    <tr><td>7. Mission finale</td><td>une enquête, sans aide</td><td>30 min</td></tr>
+  </table>
+
+  <!-- ============ 0 ============ -->
+  <h2><span class="duree">10 min</span>0. Se préparer</h2>
+  <p>Le recueil de comptines est sur GitHub. <code>git clone</code> en fait une copie complète sur votre machine&nbsp;: les fichiers, mais aussi <strong>tout l'historique</strong> des commits. Ensuite, vous travaillez sur votre copie, qui ne dépend plus de GitHub.</p>
+  <div class="schema large">
+    <svg viewBox="0 0 640 110" style="max-width:640px" role="img" aria-label="git clone copie le dépôt de GitHub, historique compris, sur votre machine. Dans cette remise en jambe, rien ne repart vers GitHub."><rect class="zone-distante" x="6" y="18" width="200" height="72" rx="8"/><text class="t-moyen t-gras" x="106.0" y="42" text-anchor="middle">Dépôt sur GitHub</text><text class="t-petit t-gris" x="106.0" y="62" text-anchor="middle">le recueil, tout son historique</text><rect class="zone" x="430" y="18" width="204" height="72" rx="8"/><text class="t-moyen t-gras" x="532.0" y="42" text-anchor="middle">Votre clone</text><text class="t-petit t-gris" x="532.0" y="62" text-anchor="middle">sur votre machine :</text><text class="t-petit t-gris" x="532.0" y="77" text-anchor="middle">fichiers + historique</text><line class="fleche" x1="208" y1="46" x2="427" y2="46" marker-end="url(#pointe)"/><text class="t-petit t-accent t-gras" x="318" y="38" text-anchor="middle">git clone (une seule fois)</text><text class="t-petit t-rouge t-gras" x="318" y="76" text-anchor="middle">ni git push ni git pull ici</text></svg>
+  </div>
+  <ol class="etapes">
+    <li><p>Vérifiez votre version de Git et votre identité&nbsp;:</p>
+      <pre class="cmd" data-id="p0-id">git --version
+git config --global user.name
+git config --global user.email</pre>
+      <p>Si le nom ou l'adresse est vide, ou n'est pas à vous, renseignez-les&nbsp;:</p>
+      <pre>git config --global user.name "PRÉNOM NOM"
+git config --global user.email "VOTRE-ADRESSE"</pre></li>
+    <li><p>Dans le terminal, placez-vous dans votre dossier de travail, puis clonez le recueil&nbsp;:</p>
+      <pre class="cmd" data-id="p0-clone">git clone https://github.com/FrancoisTavin/coda-2026-git-remise-en-jambe.git
+cd coda-2026-git-remise-en-jambe</pre>
+      <p class="info"><strong>Pas de fork ici.</strong> Un fork ne sert que si l'on veut renvoyer son travail sur GitHub&nbsp;; dans cette remise en jambe, vous gardez tout sur votre machine.</p></li>
+    <li><p>Regardez où vous en êtes&nbsp;:</p>
+      <pre class="cmd" data-id="p0-status">git status</pre>
+      <pre class="sortie">On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean</pre>
+      <p>Vous êtes sur <code>main</code>, et rien n'a changé depuis le clone. Selon le poste, Git peut vous répondre en français.</p></li>
+    <li><p>Ouvrez le dossier dans VS Code (menu <em>Fichier &gt; Ouvrir le dossier</em>), puis ouvrez <code>index.html</code> dans votre navigateur. Gardez cet onglet ouvert&nbsp;: vous le rechargerez souvent (<kbd>F5</kbd>, ou <kbd>Cmd</kbd>+<kbd>R</kbd> sous macOS).</p></li>
+  </ol>
+
+  <!-- ============ 1 ============ -->
+  <h2><span class="duree">30 min</span>1. Où vivent mes fichiers&nbsp;?</h2>
+  <h3><span class="type">Rappel de cours</span>Trois zones sur votre machine</h3>
+  <p>Modifier un fichier ne suffit pas pour l'enregistrer dans l'historique. Une modification passe par <strong>trois zones</strong>&nbsp;:</p>
+  <div class="schema large">
+    <svg viewBox="0 0 720 128" style="max-width:720px" role="img" aria-label="Les trois zones de votre clone : le dossier de travail, l'index, le dépôt local. git add fait passer une modification du dossier de travail à l'index, git commit de l'index au dépôt local."><rect class="zone" x="6" y="30" width="196" height="78" rx="8"/><text class="t-moyen t-gras" x="104.0" y="54" text-anchor="middle">Dossier de travail</text><text class="t-petit t-gris" x="104.0" y="74" text-anchor="middle">les fichiers que vous</text><text class="t-petit t-gris" x="104.0" y="89" text-anchor="middle">modifiez dans VS Code</text><rect class="zone" x="262" y="30" width="196" height="78" rx="8"/><text class="t-moyen t-gras" x="360.0" y="54" text-anchor="middle">Index</text><text class="t-petit t-gris" x="360.0" y="74" text-anchor="middle">ce qui ira dans</text><text class="t-petit t-gris" x="360.0" y="89" text-anchor="middle">le prochain commit</text><rect class="zone" x="518" y="30" width="196" height="78" rx="8"/><text class="t-moyen t-gras" x="616.0" y="54" text-anchor="middle">Dépôt local</text><text class="t-petit t-gris" x="616.0" y="74" text-anchor="middle">l'historique : les commits</text><text class="t-petit t-gris" x="616.0" y="89" text-anchor="middle">(caché dans le dossier .git)</text><line class="fleche" x1="204" y1="69" x2="259" y2="69" marker-end="url(#pointe)"/><text class="t-petit t-accent t-gras" x="231" y="22" text-anchor="middle">git add</text><line class="fleche" x1="460" y1="69" x2="515" y2="69" marker-end="url(#pointe)"/><text class="t-petit t-accent t-gras" x="487" y="22" text-anchor="middle">git commit</text></svg>
+  </div>
+  <ul>
+    <li><strong>Le dossier de travail</strong>, ce sont vos fichiers, tels que vous les voyez et les modifiez.</li>
+    <li><strong>L'index</strong> est une zone de préparation&nbsp;: vous y placez, avec <code>git add</code>, ce que vous voulez mettre dans le prochain commit, et seulement cela.</li>
+    <li><strong>Le dépôt local</strong> contient l'historique. <code>git commit</code> y enregistre le contenu de l'index, avec un message.</li>
+  </ul>
+  <p><code>git status</code> vous dit, pour chaque fichier, où il en est. Lancez-le avant et après chaque action&nbsp;: il ne modifie jamais rien.</p>
+  <table class="commandes">
+    <tr><th>Ce qu'affiche <code>git status</code></th><th>Ce que cela veut dire</th><th>Pour avancer</th></tr>
+    <tr><td><code>Untracked files</code><br><span class="fr">Fichiers non suivis</span></td><td>Fichier nouveau, que Git ne suit pas encore.</td><td><code>git add</code></td></tr>
+    <tr><td><code>Changes not staged for commit</code><br><span class="fr">Modifications qui ne seront pas validées</span></td><td>Fichier modifié, mais pas encore placé dans l'index.</td><td><code>git add</code></td></tr>
+    <tr><td><code>Changes to be committed</code><br><span class="fr">Modifications qui seront validées</span></td><td>Dans l'index&nbsp;: ira dans le prochain commit.</td><td><code>git commit</code></td></tr>
+    <tr><td><code>nothing to commit, working tree clean</code><br><span class="fr">rien à valider, la copie de travail est propre</span></td><td>Tout est enregistré dans l'historique.</td><td>&nbsp;</td></tr>
+  </table>
+  <p class="info"><strong>Un commit = une idée.</strong> Le message dit ce qui change, avec un verbe au présent&nbsp;: «&nbsp;Ajoute…&nbsp;», «&nbsp;Corrige…&nbsp;», «&nbsp;Supprime…&nbsp;».</p>
+
+  <h3><span class="type pratique">Pratique guidée</span>Ajouter une comptine</h3>
+  <ol class="etapes">
+    <li><p>Dans VS Code, créez le fichier <code>comptines/une-souris-verte.html</code> avec ce contenu, puis enregistrez&nbsp;:</p>
+      <pre class="nouveau">&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Une souris verte — Recueil de comptines&lt;/title&gt;
+  &lt;link rel="stylesheet" href="../style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;p class="site"&gt;Le recueil de comptines&lt;/p&gt;
+  &lt;/header&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Une souris verte&lt;/h1&gt;
+    &lt;p class="infos"&gt;Époque : fin du XVIIIe ou XIXe siècle · Durée : environ 1 min&lt;/p&gt;
+    &lt;h2&gt;Paroles&lt;/h2&gt;
+    &lt;p class="couplet"&gt;
+      Une souris verte&lt;br&gt;
+      Qui courait dans l'herbe,&lt;br&gt;
+      Je l'attrape par la queue,&lt;br&gt;
+      Je la montre à ces messieurs.
+    &lt;/p&gt;
+    &lt;a class="bouton" href="../index.html"&gt;← Retour au sommaire&lt;/a&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+      <pre class="cmd" data-id="p1-a">git status</pre>
+      <pre class="sortie">On branch main
+Your branch is up to date with 'origin/main'.
+
+Untracked files:
+  (use "git add &lt;file&gt;..." to include in what will be committed)
+	comptines/une-souris-verte.html
+
+nothing added to commit but untracked files present (use "git add" to track)</pre>
+      <p>Git voit le fichier, mais ne le suit pas encore.</p></li>
+    <li><p>Ajoutez la comptine au sommaire&nbsp;: dans <code>index.html</code>, sous la ligne de «&nbsp;Sur le pont d'Avignon&nbsp;», ajoutez cette ligne, puis enregistrez&nbsp;:</p>
+      <pre class="ajout">      &lt;li&gt;&lt;a href="comptines/une-souris-verte.html"&gt;Une souris verte&lt;/a&gt;&lt;/li&gt;</pre>
+      <pre class="cmd" data-id="p1-b">git status</pre>
+      <pre class="sortie">On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add &lt;file&gt;..." to update what will be committed)
+  (use "git restore &lt;file&gt;..." to discard changes in working directory)
+	modified:   index.html
+
+Untracked files:
+  (use "git add &lt;file&gt;..." to include in what will be committed)
+	comptines/une-souris-verte.html
+
+no changes added to commit (use "git add" and/or "git commit -a")</pre></li>
+    <li><p>Placez <strong>seulement la fiche</strong> dans l'index&nbsp;:</p>
+      <pre class="cmd" data-id="p1-c">git add comptines/une-souris-verte.html
+git status</pre>
+      <pre class="sortie">On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes to be committed:
+  (use "git restore --staged &lt;file&gt;..." to unstage)
+	new file:   comptines/une-souris-verte.html
+
+Changes not staged for commit:
+  (use "git add &lt;file&gt;..." to update what will be committed)
+  (use "git restore &lt;file&gt;..." to discard changes in working directory)
+	modified:   index.html</pre>
+      <p><strong>Question&nbsp;:</strong> si vous lanciez <code>git commit</code> maintenant, que contiendrait le commit&nbsp;?</p>
+      <p class="verif"><strong>Réponse&nbsp;:</strong> seulement la nouvelle fiche. La modification du sommaire est restée dans le dossier de travail&nbsp;: dans ce commit, la comptine existerait, mais aucun lien n'y mènerait. C'est l'erreur la plus fréquente&nbsp;: d'où l'habitude de lancer <code>git status</code> avant chaque commit.</p></li>
+    <li><p>Ajoutez aussi le sommaire, puis faites le commit&nbsp;:</p>
+      <pre class="cmd" data-id="p1-d">git add index.html
+git commit -m "Ajoute Une souris verte"
+git status</pre>
+      <pre class="sortie">On branch main
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean</pre>
+      <p>Le dossier est propre. La première ligne vous dit aussi que votre <code>main</code> a <strong>un commit d'avance</strong> sur <code>origin/main</code>, c'est-à-dire sur GitHub tel qu'il était quand vous avez cloné. Rechargez le sommaire dans le navigateur&nbsp;: la comptine y est.</p></li>
+  </ol>
+
+  <h3><span class="type pratique">Pratique moins guidée</span>Compléter la fiche</h3>
+  <ol class="etapes">
+    <li><p>Les autres fiches ont un encadré «&nbsp;Le saviez-vous&nbsp;?&nbsp;». Ajoutez-en un à la souris verte, <strong>au même endroit et avec le même code HTML que dans les autres fiches</strong>, avec ce texte&nbsp;:</p>
+      <pre class="objectif">La fin de la comptine change beaucoup d'une région, et même d'une famille, à l'autre.</pre></li>
+    <li><p>Enregistrez cette modification dans un commit, avec un message de votre choix.</p></li>
+  </ol>
+  <div class="verif"><strong>Réussi si&nbsp;:</strong>
+    <ul>
+      <li>dans le navigateur, l'encadré a le même fond jaune que dans les autres fiches&nbsp;;</li>
+      <li><code>git status</code> indique un dossier propre et <strong>2&nbsp;commits</strong> d'avance sur <code>origin/main</code>.</li>
+    </ul>
+  </div>
+  <details class="solution"><summary>Voir une solution</summary>
+    <p>Dans <code>comptines/une-souris-verte.html</code>, juste avant le bouton de retour&nbsp;:</p>
+    <pre class="ajout">    &lt;aside class="saviez-vous"&gt;
+      &lt;p&gt;&lt;strong&gt;Le saviez-vous ?&lt;/strong&gt; La fin de la comptine change beaucoup d'une région, et même d'une famille, à l'autre.&lt;/p&gt;
+    &lt;/aside&gt;</pre>
+    <pre class="sol" data-id="p1-s"># ajouter l'encadré, enregistrer
+git status
+git add comptines/une-souris-verte.html
+git commit -m "Ajoute l'encadré de Une souris verte"
+git status</pre>
+    <p>Pas de fond jaune&nbsp;? Vérifiez la classe&nbsp;: <code>saviez-vous</code>, comme dans les autres fiches. C'est elle qui relie l'encadré à sa règle dans <code>style.css</code>.</p>
+  </details>
+
+  <!-- ============ 2 ============ -->
+  <h2><span class="duree">20 min</span>2. Lire l'historique</h2>
+  <h3><span class="type">Rappel de cours</span>Commits, HEAD et origin/main</h3>
+  <p>Un commit est une <strong>photo complète du projet</strong> à un moment donné. Il a un <strong>identifiant</strong> (le <em>hash</em>, 40&nbsp;caractères&nbsp;; les 7 premiers suffisent), un auteur, une date, un message, et il connaît son <strong>parent</strong>, le commit d'avant.</p>
+  <div class="schema large">
+    <svg viewBox="0 0 420 125" style="max-width:420px" role="img" aria-label="Cinq commits de A à E, chacun relié à son parent. main est sur E, et HEAD désigne main. origin/main est sur C : D et E n'existent que sur votre machine. Sous D et C : HEAD~1 et HEAD~2.">
+      <line class="lien" x1="40" y1="60" x2="105" y2="60"/>
+      <line class="lien" x1="105" y1="60" x2="170" y2="60"/>
+      <line class="lien" x1="170" y1="60" x2="235" y2="60"/>
+      <line class="lien" x1="235" y1="60" x2="300" y2="60"/>
+      <line class="tige" x1="300" y1="45" x2="300" y2="35"/>
+      <rect class="etiquette " x="279.2" y="17" width="41.6" height="18" rx="4"/><text class="etiquette-txt" x="300" y="30" text-anchor="middle">main</text>
+      <rect class="etiquette etiquette-head" x="336.8" y="17" width="44" height="18" rx="4"/><text class="etiquette-txt" x="358.8" y="30" text-anchor="middle">HEAD</text><line class="fleche-head" x1="336.8" y1="26" x2="323.8" y2="26" marker-end="url(#pointe-rouge)"/>
+      <line class="tige" x1="170" y1="45" x2="170" y2="35"/>
+      <rect class="etiquette etq-o" x="125.0" y="17" width="89.9" height="18" rx="4"/><text class="etiquette-txt" x="170" y="30" text-anchor="middle">origin/main</text>
+      <circle class="commit" cx="40" cy="60" r="15"/><text class="t-moyen t-gras" x="40" y="65" text-anchor="middle">A</text>
+      <circle class="commit" cx="105" cy="60" r="15"/><text class="t-moyen t-gras" x="105" y="65" text-anchor="middle">B</text>
+      <circle class="commit" cx="170" cy="60" r="15"/><text class="t-moyen t-gras" x="170" y="65" text-anchor="middle">C</text>
+      <circle class="commit" cx="235" cy="60" r="15"/><text class="t-moyen t-gras" x="235" y="65" text-anchor="middle">D</text>
+      <circle class="commit" cx="300" cy="60" r="15"/><text class="t-moyen t-gras" x="300" y="65" text-anchor="middle">E</text>
+      <text class="t-petit t-gris" x="215" y="102">HEAD~1</text>
+      <text class="t-petit t-gris" x="150" y="102">HEAD~2</text>
+      <text class="t-petit t-accent" x="203" y="120">D et E : seulement sur votre machine</text>
+      </svg>
+  </div>
+  <ul>
+    <li><code>main</code> est la branche principale&nbsp;: elle désigne le dernier commit, et avance à chaque nouveau commit.</li>
+    <li><code>HEAD</code> désigne l'endroit où vous êtes. <code>HEAD~1</code> est le commit d'avant, <code>HEAD~2</code> celui encore avant, et ainsi de suite.</li>
+    <li><code>origin/main</code> est le souvenir de ce que contenait GitHub lors de votre dernier échange avec lui&nbsp;: ici, le clone. Les commits plus récents n'existent que sur votre machine.</li>
+  </ul>
+
+  <h3><span class="type pratique">Pratique guidée</span>Lire le journal</h3>
+  <ol class="etapes">
+    <li><p>Affichez l'historique complet&nbsp;:</p>
+      <pre class="cmd" data-id="p2-a">git log</pre>
+      <pre class="sortie">commit 8c226f51c83cab4b9a8ea683208bbab283aadef2 (HEAD -&gt; main)
+Author: Prénom Nom &lt;prenom.nom@example.org&gt;
+Date:   Tue Dec 22 15:32:17 2026 +0000
+
+    Ajoute l'encadré de Une souris verte
+…</pre>
+      <p>Le plus récent est en haut&nbsp;: c'est votre dernier commit, avec votre nom. Faites défiler avec les flèches, et quittez avec <kbd>q</kbd>.</p></li>
+    <li><p>Affichez la version courte, une ligne par commit&nbsp;:</p>
+      <pre class="cmd" data-id="p2-b">git log --oneline</pre>
+      <pre class="sortie graphe-texte">8c226f5 (HEAD -&gt; main) Ajoute l'encadré de Une souris verte
+4a15957 Ajoute Une souris verte
+0059b28 (origin/main, origin/HEAD) Ajoute le deuxième couplet de Il pleut, il pleut, bergère
+ece9c4c Corrige l'époque de Il pleut, il pleut, bergère
+9d35379 Raccourcit l'encadré de Ah ! vous dirai-je, maman
+8b7b9b8 Choisit une police manuscrite pour les titres
+9369980 Ajoute le bouton de retour au sommaire
+b2c233a Ajoute les encadrés « Le saviez-vous ? »
+9f04e85 Ajoute Sur le pont d'Avignon
+ee8c1df Ajoute Il pleut, il pleut, bergère
+8be6706 Ajoute Ah ! vous dirai-je, maman
+05ddc82 Ajoute Frère Jacques
+93403f4 Ajoute Au clair de la lune
+9d01a8f Crée la page de sommaire et la feuille de style
+81f4ee4 Présente le recueil dans le README
+b6a3c14 Initial commit</pre>
+      <p>Les identifiants de <strong>vos</strong> deux commits seront différents&nbsp;; ceux des commits venus de GitHub sont les mêmes pour tout le monde. Entre parenthèses&nbsp;: <code>HEAD -&gt; main</code> (vous êtes sur <code>main</code>, sur ce commit) et <code>origin/main</code> (GitHub en était là).</p></li>
+  </ol>
+
+  <h3><span class="type pratique">Pratique moins guidée</span>Trois questions</h3>
+  <p>Répondez avec les deux commandes de la pratique guidée.</p>
+  <ol class="etapes">
+    <li><p>Qui a ajouté la comptine «&nbsp;Frère Jacques&nbsp;», et quel jour&nbsp;?</p></li>
+    <li><p>Combien de commits sont venus de GitHub avec le clone&nbsp;? Lequel est le plus ancien&nbsp;?</p></li>
+    <li><p>Quel est le message du commit <code>HEAD~4</code>&nbsp;?</p></li>
+  </ol>
+  <details class="solution"><summary>Voir une solution</summary>
+    <ol>
+      <li>François Tavin, le 22 décembre 2026. Dans <code>git log</code>, ce sont les lignes <code>Author</code> et <code>Date</code> de ce commit.</li>
+      <li>14 commits&nbsp;: tous ceux de <code>origin/main</code> et en dessous. Le plus ancien, tout en bas, est «&nbsp;Initial commit&nbsp;».</li>
+      <li>«&nbsp;Raccourcit l'encadré de Ah ! vous dirai-je, maman&nbsp;»&nbsp;: on compte quatre commits sous <code>HEAD</code>, qui est le commit du haut.</li>
+    </ol>
+  </details>
+
+  <!-- ============ 3 ============ -->
+  <h2><span class="duree">20 min</span>3. Comparer</h2>
+  <h3><span class="type">Rappel de cours</span>Lire un diff</h3>
+  <div class="schema large">
+    <svg viewBox="0 0 700 150" style="max-width:700px" role="img" aria-label="git diff sans argument compare le dossier de travail à l'index : il montre ce qui n'est pas encore ajouté. git diff A B compare deux commits."><rect class="zone" x="6" y="10" width="180" height="62" rx="8"/><text class="t-moyen t-gras" x="96.0" y="34" text-anchor="middle">Dossier de travail</text><text class="t-petit t-gris" x="96.0" y="54" text-anchor="middle"></text><rect class="zone" x="236" y="10" width="180" height="62" rx="8"/><text class="t-moyen t-gras" x="326.0" y="34" text-anchor="middle">Index</text><text class="t-petit t-gris" x="326.0" y="54" text-anchor="middle"></text><path class="fleche-retour" d="M96 76 V96 H326 V76" fill="none"/><text class="t-petit t-accent t-gras" x="211" y="116" text-anchor="middle">git diff</text><text class="t-petit t-gris" x="211" y="132" text-anchor="middle">ce qui n'est pas encore ajouté</text><line class="lien" x1="505" y1="40" x2="625" y2="40"/><circle class="commit" cx="505" cy="40" r="15"/><text class="t-moyen t-gras" x="505" y="45" text-anchor="middle">A</text><circle class="commit" cx="565" cy="40" r="15"/><circle class="commit" cx="625" cy="40" r="15"/><text class="t-moyen t-gras" x="625" y="45" text-anchor="middle">B</text><path class="fleche-retour" d="M505 60 V96 H625 V60" fill="none"/><text class="t-petit t-accent t-gras" x="565" y="116" text-anchor="middle">git diff A B</text><text class="t-petit t-gris" x="565" y="132" text-anchor="middle">entre deux commits</text></svg>
+  </div>
+  <ul>
+    <li><code>git diff</code>, sans rien derrière, compare le dossier de travail à l'index&nbsp;: il montre ce que vous n'avez <strong>pas encore ajouté</strong>.</li>
+    <li><code>git diff A B</code> compare deux commits, par exemple <code>git diff HEAD~1 HEAD</code> pour voir ce qu'a changé le dernier commit.</li>
+    <li>Dans le résultat, une ligne qui commence par <code>-</code> a été retirée, une ligne qui commence par <code>+</code> a été ajoutée. <strong>Une ligne modifiée apparaît deux fois</strong>&nbsp;: l'ancienne en <code>-</code>, la nouvelle en <code>+</code>. La ligne <code>@@</code> situe le passage dans le fichier.</li>
+    <li>Pour un résumé sans le détail&nbsp;: <code>git diff --stat A B</code> (par fichier) ou <code>git diff --shortstat A B</code> (une seule ligne).</li>
+  </ul>
+
+  <h3><span class="type pratique">Pratique guidée</span>Une variante de Frère Jacques</h3>
+  <ol class="etapes">
+    <li><p>Selon les régions, Frère Jacques finit par «&nbsp;Ding, ding, dong&nbsp;» ou par «&nbsp;Din, din, don&nbsp;». Dans <code>comptines/frere-jacques.html</code>, remplacez la dernière ligne des paroles par celle-ci, puis enregistrez&nbsp;:</p>
+      <pre class="remplace">      Din, din, don. Din, din, don.</pre>
+      <pre class="cmd" data-id="p3-a">git diff</pre>
+      <pre class="sortie">diff --git a/comptines/frere-jacques.html b/comptines/frere-jacques.html
+index ebbb591..62869ef 100644
+--- a/comptines/frere-jacques.html
++++ b/comptines/frere-jacques.html
+@@ -17,7 +17,7 @@
+       Frère Jacques, frère Jacques,&lt;br&gt;
+       Dormez-vous ? Dormez-vous ?&lt;br&gt;
+       Sonnez les matines ! Sonnez les matines !&lt;br&gt;
+-      Ding, ding, dong. Ding, ding, dong.
++      Din, din, don. Din, din, don.
+     &lt;/p&gt;
+     &lt;aside class="saviez-vous"&gt;
+       &lt;p&gt;&lt;strong&gt;Le saviez-vous ?&lt;/strong&gt; La plus ancienne trace connue de l'air est un manuscrit des années 1775 à 1785, où il s'appelle « Frère Blaise ». Une musicologue l'attribue au compositeur Jean-Philippe Rameau. Gustav Mahler l'a repris dans sa première symphonie.&lt;/p&gt;</pre>
+      <p>Repérez l'ancienne ligne (<code>-</code>), la nouvelle (<code>+</code>), et les lignes autour, qui n'ont pas changé.</p></li>
+    <li><p>Placez la modification dans l'index, puis relancez la même commande&nbsp;:</p>
+      <pre class="cmd" data-id="p3-b">git add comptines/frere-jacques.html
+git diff</pre>
+      <p class="verif"><strong>À constater&nbsp;:</strong> <code>git diff</code> n'affiche plus rien. La modification n'a pas disparu&nbsp;: elle est dans l'index, et <code>git diff</code> ne montre que ce qui n'y est pas encore. <code>git status</code> le confirme.</p></li>
+    <li><p>Faites le commit, puis regardez ce qu'il a changé&nbsp;:</p>
+      <pre class="cmd" data-id="p3-c">git commit -m "Choisit la variante Din, din, don pour Frère Jacques"
+git diff HEAD~1 HEAD</pre>
+      <p>On retrouve le même changement, cette fois entre deux commits.</p></li>
+    <li><p>Résumez vos trois derniers commits&nbsp;:</p>
+      <pre class="cmd" data-id="p3-d">git diff --stat HEAD~3 HEAD</pre>
+      <pre class="sortie"> comptines/frere-jacques.html    |  2 +-
+ comptines/une-souris-verte.html | 29 +++++++++++++++++++++++++++++
+ index.html                      |  1 +
+ 3 files changed, 31 insertions(+), 1 deletion(-)</pre>
+      <p>Une ligne par fichier, avec le nombre de lignes changées (<code>+</code> ajoutées, <code>-</code> retirées), puis le total.</p></li>
+  </ol>
+
+  <h3><span class="type pratique">Pratique moins guidée</span>Mesurer un commit</h3>
+  <ol class="etapes">
+    <li><p>Retrouvez dans l'historique le commit «&nbsp;Ajoute les encadrés «&nbsp;Le saviez-vous&nbsp;?&nbsp;»&nbsp;».</p></li>
+    <li><p>En <strong>une seule commande</strong>, sans lire le détail, trouvez combien de fichiers il a modifiés, et lequel a reçu le plus de lignes.</p></li>
+  </ol>
+  <details class="solution"><summary>Voir une solution</summary>
+    <pre class="sol" data-id="p3-s">git log --oneline
+git diff --stat 9f04e85 b2c233a</pre>
+    <pre class="sortie"> comptines/ah-vous-dirai-je-maman.html | 3 +++
+ comptines/au-clair-de-la-lune.html    | 3 +++
+ comptines/frere-jacques.html          | 3 +++
+ comptines/il-pleut-bergere.html       | 3 +++
+ comptines/sur-le-pont-d-avignon.html  | 3 +++
+ style.css                             | 7 +++++++
+ 6 files changed, 22 insertions(+)</pre>
+    <p>On compare le commit des encadrés (<code>b2c233a</code>) à celui juste en dessous dans <code>git log --oneline</code> (<code>9f04e85</code>). Réponse&nbsp;: 6&nbsp;fichiers, et c'est <code>style.css</code> qui a reçu le plus de lignes (la règle de l'encadré).</p>
+  </details>
+
+  <!-- ============ 4 ============ -->
+  <h2><span class="duree">35 min</span>4. Corriger</h2>
+  <h3><span class="type">Rappel de cours</span>Cinq façons de corriger</h3>
+  <p class="legende"><span><span class="risque sur">○ Sans risque</span> ne supprime rien</span> <span><span class="risque local">△ Réécrit</span> modifie l'historique ou un fichier</span> <span><span class="risque danger">✕ Destructif</span> du travail peut être perdu pour de bon</span></p>
+  <div class="grille">
+    <div class="fiche">
+      <h3><code>git commit --amend</code> <span class="risque local">△</span></h3>
+      <p>Remplace le dernier commit&nbsp;: pour corriger son message, ou y ajouter un oubli.</p>
+      <div class="schema"><svg viewBox="0 0 330 120" style="max-width:330px" role="img" aria-label="Amend : le dernier commit C est remplacé par un nouveau commit C'. C est abandonné.">
+      <line class="lien" x1="30" y1="50" x2="95" y2="50"/>
+      <line class="lien" x1="95" y1="50" x2="160" y2="50"/>
+      <line class="lien-perdu" x1="95" y1="50" x2="160" y2="100"/>
+      <line class="tige" x1="160" y1="35" x2="160" y2="25"/>
+      <rect class="etiquette " x="139.2" y="7" width="41.6" height="18" rx="4"/><text class="etiquette-txt" x="160" y="20" text-anchor="middle">main</text>
+      <circle class="commit" cx="30" cy="50" r="15"/><text class="t-moyen t-gras" x="30" y="55" text-anchor="middle">A</text>
+      <circle class="commit" cx="95" cy="50" r="15"/><text class="t-moyen t-gras" x="95" y="55" text-anchor="middle">B</text>
+      <circle class="commit-nouveau" cx="160" cy="50" r="15"/><text class="t-moyen t-gras" x="160" y="55" text-anchor="middle">C'</text>
+      <circle class="commit-perdu" cx="160" cy="100" r="15"/><text class="t-moyen t-gris" x="160" y="105" text-anchor="middle">C</text>
+      <text class="t-petit t-accent t-gras" x="186" y="55">C' remplace C</text>
+      <text class="t-petit t-gris" x="186" y="104">abandonné</text>
+      </svg></div>
+    </div>
+    <div class="fiche">
+      <h3><code>git revert IDENTIFIANT</code> <span class="risque sur">○</span></h3>
+      <p>Ajoute un commit qui annule un commit précédent. Rien n'est effacé.</p>
+      <div class="schema"><svg viewBox="0 0 330 100" style="max-width:330px" role="img" aria-label="Revert : un nouveau commit R est ajouté après C. Il annule les modifications de B ; B reste dans l'historique.">
+      <line class="lien" x1="30" y1="50" x2="95" y2="50"/>
+      <line class="lien" x1="95" y1="50" x2="160" y2="50"/>
+      <line class="lien" x1="160" y1="50" x2="225" y2="50"/>
+      <line class="tige" x1="225" y1="35" x2="225" y2="25"/>
+      <rect class="etiquette " x="204.2" y="7" width="41.6" height="18" rx="4"/><text class="etiquette-txt" x="225" y="20" text-anchor="middle">main</text>
+      <circle class="commit" cx="30" cy="50" r="15"/><text class="t-moyen t-gras" x="30" y="55" text-anchor="middle">A</text>
+      <circle class="commit" cx="95" cy="50" r="15"/><text class="t-moyen t-gras" x="95" y="55" text-anchor="middle">B</text>
+      <circle class="commit" cx="160" cy="50" r="15"/><text class="t-moyen t-gras" x="160" y="55" text-anchor="middle">C</text>
+      <circle class="commit-nouveau" cx="225" cy="50" r="15"/><text class="t-moyen t-gras" x="225" y="55" text-anchor="middle">R</text>
+      <text class="t-petit t-accent t-gras" x="18" y="92">R annule B, sans rien effacer</text>
+      </svg></div>
+    </div>
+    <div class="fiche">
+      <h3><code>git restore FICHIER</code> <span class="risque danger">✕</span></h3>
+      <p>Abandonne les modifications d'un fichier qui ne sont dans aucun commit.</p>
+      <div class="schema"><svg viewBox="0 0 330 100" style="max-width:330px" role="img" aria-label="Restore : le fichier du dossier de travail est remplacé par sa version du dernier commit. Les modifications non commitées sont perdues."><rect class="zone" x="6" y="22" width="136" height="54" rx="8"/><text class="t-moyen t-gras" x="74" y="46" text-anchor="middle">Dernier commit</text><text class="t-petit t-gris" x="74" y="64" text-anchor="middle">version enregistrée</text><rect class="zone" x="188" y="22" width="136" height="54" rx="8"/><text class="t-moyen t-gras" x="256" y="46" text-anchor="middle">Votre fichier</text><text class="t-petit t-rouge" x="256" y="64" text-anchor="middle">modifications perdues</text><line class="fleche" x1="144" y1="49" x2="185" y2="49" marker-end="url(#pointe)"/><text class="t-petit t-gris" x="18" y="94">Le fichier revient à la version du dernier commit.</text></svg></div>
+    </div>
+    <div class="fiche">
+      <h3><code>git reset --soft HEAD~1</code> <span class="risque local">△</span></h3>
+      <p>Défait le dernier commit, mais garde son contenu dans l'index, prêt à être recommité. <code>HEAD~2</code> défait les deux derniers.</p>
+      <div class="schema"><svg viewBox="0 0 330 100" style="max-width:330px" role="img" aria-label="Reset --soft : main revient sur B. Le commit C est défait, mais ses modifications sont toujours là, dans l'index.">
+      <line class="lien" x1="30" y1="50" x2="95" y2="50"/>
+      <line class="lien-perdu" x1="95" y1="50" x2="160" y2="50"/>
+      <line class="tige" x1="95" y1="35" x2="95" y2="25"/>
+      <rect class="etiquette " x="74.2" y="7" width="41.6" height="18" rx="4"/><text class="etiquette-txt" x="95" y="20" text-anchor="middle">main</text>
+      <circle class="commit" cx="30" cy="50" r="15"/><text class="t-moyen t-gras" x="30" y="55" text-anchor="middle">A</text>
+      <circle class="commit" cx="95" cy="50" r="15"/><text class="t-moyen t-gras" x="95" y="55" text-anchor="middle">B</text>
+      <circle class="commit-perdu" cx="160" cy="50" r="15"/><text class="t-moyen t-gris" x="160" y="55" text-anchor="middle">C</text>
+      <text class="t-petit t-gris" x="186" y="55">défait</text>
+      <text class="t-petit t-accent t-gras" x="18" y="92">son contenu attend dans l'index</text>
+      </svg></div>
+    </div>
+    <div class="fiche">
+      <h3><code>git reset --hard HEAD~1</code> <span class="risque danger">✕</span></h3>
+      <p>Revient en arrière en jetant le dernier commit <strong>et</strong> les modifications en cours.</p>
+      <div class="schema"><svg viewBox="0 0 330 100" style="max-width:330px" role="img" aria-label="Reset --hard : main revient sur B. Le commit C et les modifications en cours sont perdus.">
+      <line class="lien" x1="30" y1="50" x2="95" y2="50"/>
+      <line class="lien-perdu" x1="95" y1="50" x2="160" y2="50"/>
+      <line class="tige" x1="95" y1="35" x2="95" y2="25"/>
+      <rect class="etiquette " x="74.2" y="7" width="41.6" height="18" rx="4"/><text class="etiquette-txt" x="95" y="20" text-anchor="middle">main</text>
+      <circle class="commit" cx="30" cy="50" r="15"/><text class="t-moyen t-gras" x="30" y="55" text-anchor="middle">A</text>
+      <circle class="commit" cx="95" cy="50" r="15"/><text class="t-moyen t-gras" x="95" y="55" text-anchor="middle">B</text>
+      <circle class="commit-perdu" cx="160" cy="50" r="15"/><text class="t-moyen t-gris" x="160" y="55" text-anchor="middle">C</text>
+      <line class="croix" x1="149" y1="39" x2="171" y2="61"/><line class="croix" x1="171" y1="39" x2="149" y2="61"/>
+      <text class="t-petit t-rouge t-gras" x="186" y="55">perdu</text>
+      <text class="t-petit t-rouge t-gras" x="18" y="92">modifications en cours perdues aussi</text>
+      </svg></div>
+    </div>
+    <div class="fiche">
+      <h3>Quelle commande choisir&nbsp;?</h3>
+      <p>Commencez par vous demander si le commit à corriger est <strong>déjà sur GitHub</strong>, c'est-à-dire au niveau de <code>origin/main</code> ou en dessous dans <code>git log --oneline</code>&nbsp;:</p>
+      <ul>
+        <li><strong>oui</strong>&nbsp;: <code>git revert</code>, qui ne réécrit pas l'historique&nbsp;;</li>
+        <li><strong>non</strong>&nbsp;: <code>--amend</code> ou <code>reset</code> sont possibles.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="attention"><strong>Ne réécrivez jamais un commit déjà sur GitHub.</strong> Les autres l'ont peut-être récupéré, et votre prochain <code>git push</code> serait refusé. Ici, vous ne poussez rien, mais prenez déjà la bonne habitude.</p>
+
+  <h3><span class="type pratique">Pratique guidée</span>Corriger son dernier commit</h3>
+  <ol class="etapes">
+    <li><p>Ajoutez la suite de «&nbsp;Une souris verte&nbsp;»&nbsp;: dans sa fiche, juste après le premier couplet (après la ligne <code>&lt;/p&gt;</code>), ajoutez ce deuxième couplet&nbsp;:</p>
+      <pre class="ajout">    &lt;p class="couplet"&gt;
+      Ces messieurs me disent :&lt;br&gt;
+      Trempez-la dans l'huile,&lt;br&gt;
+      Trempez-la dans l'eau,&lt;br&gt;
+      Ça fera un escargot&lt;br&gt;
+      Tout chaud.
+    &lt;/p&gt;</pre>
+      <p>Enregistrez, puis faites le commit en recopiant ce message <strong>avec sa faute de frappe</strong>&nbsp;:</p>
+      <pre class="cmd" data-id="p4-a">git add comptines/une-souris-verte.html
+git commit -m "Ajoute la suite de Une souris vertte"
+git log --oneline</pre></li>
+    <li><p>Corrigez le message du dernier commit&nbsp;:</p>
+      <pre class="cmd" data-id="p4-b">git commit --amend -m "Ajoute la suite de Une souris verte"
+git log --oneline</pre>
+      <p class="verif"><strong>À vérifier&nbsp;:</strong> le commit du haut a le bon message, et son identifiant a changé. Ce n'est pas le même commit corrigé&nbsp;: c'est un <strong>nouveau commit</strong>, qui remplace l'ancien.</p></li>
+    <li><p>Oubli&nbsp;: avec deux couplets, la comptine dure plus longtemps. Dans la ligne d'informations de la fiche, remplacez <code>environ 1 min</code> par <code>environ 1 min 30</code>, enregistrez, puis ajoutez cet oubli au dernier commit, sans changer son message&nbsp;:</p>
+      <pre class="cmd" data-id="p4-c">git add comptines/une-souris-verte.html
+git commit --amend --no-edit
+git log --oneline
+git diff HEAD~1 HEAD</pre>
+      <p class="verif"><strong>À vérifier&nbsp;:</strong> toujours un seul commit pour la suite de la souris verte, et son diff contient les deux changements&nbsp;: le couplet et la durée.</p></li>
+  </ol>
+
+  <h3><span class="type pratique">Pratique guidée</span>Abandonner une modification</h3>
+  <ol class="etapes">
+    <li><p>Faites une fausse manœuvre&nbsp;: dans <code>comptines/au-clair-de-la-lune.html</code>, supprimez tout le deuxième couplet (du <code>&lt;p class="couplet"&gt;</code> au <code>&lt;/p&gt;</code>), enregistrez et rechargez la page dans le navigateur.</p>
+      <pre class="cmd" data-id="p4-d">git status
+git diff</pre>
+      <p>Le diff montre les lignes supprimées, en <code>-</code>.</p></li>
+    <li><p>Rendez au fichier sa version du dernier commit&nbsp;:</p>
+      <pre class="cmd" data-id="p4-e">git restore comptines/au-clair-de-la-lune.html
+git status</pre>
+      <p class="verif"><strong>À vérifier&nbsp;:</strong> le dossier est propre, et le couplet est revenu dans VS Code et dans le navigateur.</p>
+      <p class="attention"><code>git restore</code> est <strong>destructif</strong>&nbsp;: les modifications abandonnées ne se récupèrent pas. Lisez <code>git status</code> avant de le lancer.</p></li>
+  </ol>
+
+  <h3><span class="type pratique">Pratique guidée</span>Annuler un commit déjà sur GitHub</h3>
+  <ol class="etapes">
+    <li><p>Rechargez une fiche&nbsp;: les titres sont dans une police manuscrite, qui ne plaît à personne. Elle vient du commit «&nbsp;Choisit une police manuscrite pour les titres&nbsp;». Retrouvez son identifiant&nbsp;:</p>
+      <pre class="cmd" data-id="p4-f0">git log --oneline</pre>
+      <p>Ce commit est en dessous de <code>origin/main</code>&nbsp;: il est déjà sur GitHub. On l'annule donc par un nouveau commit.</p></li>
+    <li><p>Remplacez <code>IDENTIFIANT</code> par les 7&nbsp;caractères trouvés&nbsp;:</p>
+      <pre class="cmd" data-id="p4-f">git revert IDENTIFIANT</pre>
+      <div class="info"><strong>Un éditeur s'ouvre</strong>, avec le message préparé par Git (<code>Revert "Choisit une police manuscrite pour les titres"</code>). Gardez-le&nbsp;: enregistrez et fermez.
+        <ul>
+          <li>Dans VS Code&nbsp;: enregistrez, puis <strong>fermez l'onglet</strong>&nbsp;; tant qu'il est ouvert, le terminal attend.</li>
+          <li>Dans nano&nbsp;: <kbd>Ctrl</kbd>+<kbd>O</kbd>, <kbd>Entrée</kbd>, puis <kbd>Ctrl</kbd>+<kbd>X</kbd>.</li>
+          <li>Dans Vim&nbsp;: <kbd>Échap</kbd>, puis tapez <code>:wq</code> et <kbd>Entrée</kbd>.</li>
+        </ul>
+      </div></li>
+    <li><p>Vérifiez&nbsp;:</p>
+      <pre class="cmd" data-id="p4-g">git log --oneline
+git diff HEAD~1 HEAD</pre>
+      <p class="verif"><strong>À vérifier&nbsp;:</strong> un commit <code>Revert …</code> est en haut, et le commit de la police est <strong>toujours</strong> dans l'historique. Le diff retire la règle de la police. Rechargez la fiche&nbsp;: les titres ont retrouvé leur police.</p></li>
+  </ol>
+
+  <h3><span class="type pratique">Pratique moins guidée</span>À vous de choisir la commande</h3>
+  <p>Pour chaque situation, choisissez la commande dans le rappel de cours. Lancez <code>git status</code> et <code>git log --oneline</code> avant et après.</p>
+  <ol class="etapes">
+    <li><p><strong>Deux commits pour une seule idée.</strong> Dans <code>comptines/sur-le-pont-d-avignon.html</code>, après le dernier couplet, ajoutez celui des soldats et faites un commit «&nbsp;Ajoute les soldats&nbsp;». Puis ajoutez celui des musiciens, et faites un commit «&nbsp;Ajoute les musiciens&nbsp;»&nbsp;:</p>
+      <pre class="ajout">    &lt;p class="couplet"&gt;
+      Les soldats font comme ça,&lt;br&gt;
+      Et puis encore comme ça.
+    &lt;/p&gt;</pre>
+      <pre class="ajout">    &lt;p class="couplet"&gt;
+      Les musiciens font comme ça,&lt;br&gt;
+      Et puis encore comme ça.
+    &lt;/p&gt;</pre>
+      <p>Finalement, un seul commit aurait suffi. <strong>Sans rien retaper</strong>, remplacez ces deux commits par un seul, avec le message «&nbsp;Ajoute deux couplets à Sur le pont d'Avignon&nbsp;».</p></li>
+    <li><p><strong>Un essai raté.</strong> Dans <code>style.css</code>, remplacez la couleur <code>#263a66</code> par <code>#000000</code> et faites un commit «&nbsp;Essai : bandeau noir&nbsp;». C'est laid&nbsp;: faites disparaître ce commit et la modification, comme s'il n'avait jamais existé.</p></li>
+    <li><p><strong>Question&nbsp;:</strong> pour la police manuscrite, pourquoi n'aurait-il pas fallu utiliser <code>git reset --hard</code>&nbsp;?</p></li>
+  </ol>
+  <div class="verif"><strong>Réussi si&nbsp;:</strong>
+    <ul>
+      <li><code>git log --oneline</code> montre en haut un seul commit «&nbsp;Ajoute deux couplets à Sur le pont d'Avignon&nbsp;», et aucun commit d'essai&nbsp;;</li>
+      <li>la page du pont a les couplets des soldats et des musiciens, et le bandeau est bleu&nbsp;;</li>
+      <li><code>git status</code> indique un dossier propre.</li>
+    </ul>
+  </div>
+  <details class="solution"><summary>Voir une solution</summary>
+    <pre class="sol" data-id="p4-s1"># ajouter le couplet des soldats, enregistrer
+git add comptines/sur-le-pont-d-avignon.html
+git commit -m "Ajoute les soldats"
+# ajouter le couplet des musiciens, enregistrer
+git add comptines/sur-le-pont-d-avignon.html
+git commit -m "Ajoute les musiciens"
+git reset --soft HEAD~2
+git status
+git commit -m "Ajoute deux couplets à Sur le pont d'Avignon"</pre>
+    <p>Après <code>git reset --soft HEAD~2</code>, les deux commits sont défaits, mais leurs modifications attendent dans l'index&nbsp;: <code>git status</code> les affiche en <code>Changes to be committed</code>. Il ne reste qu'à faire le commit.</p>
+    <pre class="sol" data-id="p4-s2"># remplacer la couleur, enregistrer
+git add style.css
+git commit -m "Essai : bandeau noir"
+git reset --hard HEAD~1
+git status</pre>
+    <p><strong>Pourquoi pas <code>reset --hard</code> pour la police&nbsp;?</strong> Ce commit était déjà sur GitHub&nbsp;: il ne faut pas réécrire l'historique. Et revenir avant lui aurait aussi jeté tous les commits suivants, y compris les vôtres.</p>
+  </details>
+
+  <!-- ============ 5 ============ -->
+  <h2><span class="duree">20 min</span>5. Voyager dans l'historique</h2>
+  <h3><span class="type">Rappel de cours</span>Regarder le passé, récupérer un fichier</h3>
+  <div class="grille">
+    <div class="fiche">
+      <h3><code>git switch --detach IDENTIFIANT</code> <span class="risque sur">○</span></h3>
+      <p>Remet tout le dossier dans l'état d'un ancien commit, pour le regarder. <code>HEAD</code> désigne alors ce commit directement, et non plus <code>main</code>&nbsp;: on dit que <code>HEAD</code> est <strong>détaché</strong>. On observe, on ne fait pas de commit. Pour revenir&nbsp;: <code>git switch main</code>.</p>
+      <div class="schema"><svg viewBox="0 0 330 105" style="max-width:330px" role="img" aria-label="HEAD détaché : HEAD désigne directement le commit B, alors que main reste sur D. Le dossier de travail montre le projet tel qu'il était au commit B.">
+      <line class="lien" x1="30" y1="60" x2="95" y2="60"/>
+      <line class="lien" x1="95" y1="60" x2="160" y2="60"/>
+      <line class="lien" x1="160" y1="60" x2="225" y2="60"/>
+      <line class="tige" x1="95" y1="45" x2="95" y2="35"/>
+      <rect class="etiquette etiquette-head" x="74.2" y="17" width="41.6" height="18" rx="4"/><text class="etiquette-txt" x="95" y="30" text-anchor="middle">HEAD</text>
+      <line class="tige" x1="225" y1="45" x2="225" y2="35"/>
+      <rect class="etiquette " x="204.2" y="17" width="41.6" height="18" rx="4"/><text class="etiquette-txt" x="225" y="30" text-anchor="middle">main</text>
+      <circle class="commit" cx="30" cy="60" r="15"/><text class="t-moyen t-gras" x="30" y="65" text-anchor="middle">A</text>
+      <circle class="commit-nouveau" cx="95" cy="60" r="15"/><text class="t-moyen t-gras" x="95" y="65" text-anchor="middle">B</text>
+      <circle class="commit" cx="160" cy="60" r="15"/><text class="t-moyen t-gras" x="160" y="65" text-anchor="middle">C</text>
+      <circle class="commit" cx="225" cy="60" r="15"/><text class="t-moyen t-gras" x="225" y="65" text-anchor="middle">D</text>
+      <text class="t-petit t-gris" x="12" y="100">Les fichiers montrent le projet au commit B.</text>
+      </svg></div>
+    </div>
+    <div class="fiche">
+      <h3><code>git restore --source IDENTIFIANT FICHIER</code> <span class="risque local">△</span></h3>
+      <p>Rapporte dans le dossier de travail l'ancienne version d'<strong>un seul fichier</strong>. C'est une modification comme une autre&nbsp;: on la vérifie, puis on fait <code>git add</code> et <code>git commit</code>.</p>
+      <div class="schema"><svg viewBox="0 0 330 100" style="max-width:330px" role="img" aria-label="Restore --source : une ancienne version d'un seul fichier, prise dans un commit, remplace ce fichier dans le dossier de travail. L'historique ne change pas."><line class="lien" x1="30" y1="40" x2="150" y2="40"/><circle class="commit-nouveau" cx="30" cy="40" r="15"/><text class="t-moyen t-gras" x="30" y="45" text-anchor="middle">B</text><circle class="commit" cx="90" cy="40" r="15"/><text class="t-moyen t-gras" x="90" y="45" text-anchor="middle">C</text><circle class="commit" cx="150" cy="40" r="15"/><text class="t-moyen t-gras" x="150" y="45" text-anchor="middle">D</text><rect class="zone" x="200" y="14" width="124" height="54" rx="8"/><text class="t-moyen t-gras" x="262" y="38" text-anchor="middle">Un fichier</text><text class="t-petit t-gris" x="262" y="56" text-anchor="middle">dans sa version B</text><path class="fleche" d="M30 58 V84 H262 V71" fill="none" marker-end="url(#pointe)"/><text class="t-petit t-gris" x="40" y="98">Un seul fichier change ; l'historique, non.</text></svg></div>
+    </div>
+  </div>
+  <p class="attention">Avant de voyager, le dossier doit être <strong>propre</strong>&nbsp;: vérifiez-le avec <code>git status</code>.</p>
+
+  <h3><span class="type pratique">Pratique guidée</span>Revoir le recueil à ses débuts</h3>
+  <ol class="etapes">
+    <li><p>Avec <code>git log --oneline</code>, retrouvez l'identifiant du commit «&nbsp;Ajoute Sur le pont d'Avignon&nbsp;», puis allez-y&nbsp;:</p>
+      <pre class="cmd" data-id="p5-a">git switch --detach IDENTIFIANT
+git status</pre>
+      <pre class="sortie">HEAD detached at 9f04e85
+nothing to commit, working tree clean</pre>
+      <p>Rechargez le sommaire dans le navigateur&nbsp;: plus de souris verte. Ouvrez une fiche&nbsp;: ni encadré, ni bouton de retour. Dans VS Code, le fichier de la souris verte a disparu du dossier.</p></li>
+    <li><p>Revenez au présent&nbsp;:</p>
+      <pre class="cmd" data-id="p5-b">git switch main
+git status</pre>
+      <p class="verif"><strong>À vérifier&nbsp;:</strong> <code>On branch main</code>, et tout est revenu, la souris verte comprise. Rien n'avait été perdu&nbsp;: le dossier montrait seulement le projet tel qu'il était à ce commit.</p></li>
+    <li><p>Dans la fiche «&nbsp;Ah&nbsp;! vous dirai-je, maman&nbsp;», l'encadré a été raccourci par le commit «&nbsp;Raccourcit l'encadré de Ah&nbsp;! vous dirai-je, maman&nbsp;», et la mention de <em>Twinkle, Twinkle, Little Star</em> a disparu. Pour la retrouver, prenez la fiche telle qu'elle était au commit <strong>juste en dessous</strong> dans <code>git log --oneline</code>&nbsp;:</p>
+      <pre class="cmd" data-id="p5-c">git restore --source IDENTIFIANT comptines/ah-vous-dirai-je-maman.html
+git status
+git diff</pre>
+      <p class="verif"><strong>À vérifier&nbsp;:</strong> le diff ne touche que la ligne de l'encadré, qui retrouve sa deuxième phrase. Le reste de la fiche n'a pas changé depuis.</p></li>
+    <li><p>Enregistrez ce retour en arrière comme n'importe quelle modification&nbsp;:</p>
+      <pre class="cmd" data-id="p5-d">git add comptines/ah-vous-dirai-je-maman.html
+git commit -m "Rétablit la mention de Twinkle, Twinkle, Little Star"</pre>
+      <p class="info">Ici, <code>git revert</code> du commit «&nbsp;Raccourcit…&nbsp;» aurait aussi fonctionné. <code>git restore --source</code> sert quand on veut <strong>l'ancienne version d'un fichier</strong>, quel que soit le nombre de commits qui l'ont modifié depuis.</p></li>
+  </ol>
+
+  <h3><span class="type pratique">Pratique moins guidée</span>Le tout premier sommaire</h3>
+  <ol class="etapes">
+    <li><p>Allez voir le sommaire tel qu'il était au commit «&nbsp;Crée la page de sommaire et la feuille de style&nbsp;». Combien de comptines contenait-il&nbsp;?</p></li>
+    <li><p>Revenez au présent.</p></li>
+  </ol>
+  <p class="verif"><strong>Réussi si&nbsp;:</strong> <code>git status</code> commence par <code>On branch main</code>, et le sommaire affiche de nouveau six comptines.</p>
+  <details class="solution"><summary>Voir une solution</summary>
+    <pre class="sol" data-id="p5-s">git log --oneline
+git switch --detach 9d01a8f
+git switch main
+git status</pre>
+    <p>Aucune comptine&nbsp;: la page n'avait encore que son titre et sa phrase d'accueil. Les fiches sont arrivées une par une, dans les commits suivants.</p>
+  </details>
+
+  <!-- ============ 6 ============ -->
+  <h2><span class="duree">15 min</span>6. Les tags</h2>
+  <h3><span class="type">Rappel de cours</span>Marquer un commit</h3>
+  <p>Un tag est un <strong>nom fixe posé sur un commit</strong>, par exemple pour repérer une version. Contrairement à <code>main</code>, il ne bouge pas quand vous faites de nouveaux commits. On peut l'utiliser partout où l'on écrirait un identifiant.</p>
+  <div class="schema large">
+    <svg viewBox="0 0 420 140" style="max-width:420px" role="img" aria-label="Deux tags : v0.1 est posé sur le commit B, v1.0 sur le commit E, où se trouvent aussi main et HEAD. Quand main avance, les tags ne bougent pas.">
+      <line class="lien" x1="30" y1="70" x2="95" y2="70"/>
+      <line class="lien" x1="95" y1="70" x2="160" y2="70"/>
+      <line class="lien" x1="160" y1="70" x2="225" y2="70"/>
+      <line class="lien" x1="225" y1="70" x2="290" y2="70"/>
+      <line class="tige" x1="95" y1="55" x2="95" y2="45"/>
+      <rect class="etiquette etiquette-tag" x="74.2" y="27" width="41.6" height="18" rx="4"/><text class="etiquette-txt" x="95" y="40" text-anchor="middle">v0.1</text>
+      <line class="tige" x1="290" y1="55" x2="290" y2="45"/>
+      <rect class="etiquette etiquette-tag" x="269.2" y="27" width="41.6" height="18" rx="4"/><text class="etiquette-txt" x="290" y="40" text-anchor="middle">v1.0</text>
+      <line class="tige" x1="290" y1="85" x2="290" y2="95"/>
+      <rect class="etiquette " x="269.2" y="95" width="41.6" height="18" rx="4"/><text class="etiquette-txt" x="290" y="108" text-anchor="middle">main</text>
+      <rect class="etiquette etiquette-head" x="326.8" y="95" width="44" height="18" rx="4"/><text class="etiquette-txt" x="348.8" y="108" text-anchor="middle">HEAD</text><line class="fleche-head" x1="326.8" y1="104" x2="313.8" y2="104" marker-end="url(#pointe-rouge)"/>
+      <circle class="commit" cx="30" cy="70" r="15"/><text class="t-moyen t-gras" x="30" y="75" text-anchor="middle">A</text>
+      <circle class="commit" cx="95" cy="70" r="15"/><text class="t-moyen t-gras" x="95" y="75" text-anchor="middle">B</text>
+      <circle class="commit" cx="160" cy="70" r="15"/><text class="t-moyen t-gras" x="160" y="75" text-anchor="middle">C</text>
+      <circle class="commit" cx="225" cy="70" r="15"/><text class="t-moyen t-gras" x="225" y="75" text-anchor="middle">D</text>
+      <circle class="commit" cx="290" cy="70" r="15"/><text class="t-moyen t-gras" x="290" y="75" text-anchor="middle">E</text>
+      <text class="t-petit t-gris" x="14" y="134">Un tag reste sur son commit, même quand main avance.</text>
+      </svg>
+  </div>
+  <ul>
+    <li><strong>Tag léger</strong>&nbsp;: un simple nom (<code>git tag NOM</code>).</li>
+    <li><strong>Tag annoté</strong>&nbsp;: un nom, avec un auteur, une date et un message (<code>git tag -a NOM -m "MESSAGE"</code>). On le préfère pour les versions.</li>
+    <li>Sans identifiant, le tag est posé là où vous êtes (<code>HEAD</code>). Rappel&nbsp;: <code>git push</code> n'envoie pas les tags&nbsp;; ici, ils restent sur votre machine.</li>
+  </ul>
+
+  <h3><span class="type pratique">Pratique guidée</span>Deux versions du recueil</h3>
+  <ol class="etapes">
+    <li><p>Le commit «&nbsp;Ajoute Sur le pont d'Avignon&nbsp;» a terminé les cinq premières comptines&nbsp;: marquez-le comme version 0.1, avec un tag léger. Puis marquez le commit où vous êtes comme version 1.0, avec un tag annoté&nbsp;:</p>
+      <pre class="cmd" data-id="p6-a">git tag v0.1 IDENTIFIANT
+git tag -a v1.0 -m "Recueil de six comptines"
+git tag
+git log --oneline</pre>
+      <p class="verif"><strong>À vérifier&nbsp;:</strong> <code>git tag</code> liste <code>v0.1</code> et <code>v1.0</code>, et <code>git log --oneline</code> les affiche à côté de leurs commits (<code>tag: v1.0</code>).</p></li>
+    <li><p>Un tag remplace un identifiant&nbsp;: allez voir la version 0.1, puis revenez.</p>
+      <pre class="cmd" data-id="p6-b">git switch --detach v0.1
+git switch main</pre></li>
+    <li><p>Supprimez le tag <code>v0.1</code>, qui ne sert plus&nbsp;:</p>
+      <pre class="cmd" data-id="p6-c">git tag -d v0.1
+git tag</pre>
+      <p>Supprimer un tag ne touche pas au commit&nbsp;: seule l'étiquette disparaît.</p></li>
+  </ol>
+
+  <h3><span class="type pratique">Pratique moins guidée</span>Un point de retour</h3>
+  <p>Avant la mission finale, posez un tag <strong>léger</strong> nommé <code>avant-mission</code> sur le commit où vous êtes. Il vous permettra d'y revenir si la mission tourne mal.</p>
+  <p class="verif"><strong>Réussi si&nbsp;:</strong> <code>git tag</code> liste <code>avant-mission</code> et <code>v1.0</code>, et <code>git log --oneline</code> les montre tous les deux sur le commit du haut.</p>
+  <details class="solution"><summary>Voir une solution</summary>
+    <pre class="sol" data-id="p6-s">git tag avant-mission
+git tag
+git log --oneline</pre>
+  </details>
+
+  <!-- ============ 7 ============ -->
+  <h2><span class="duree">30 min</span><span class="type pratique">Sans aide</span>7. Mission finale&nbsp;: une date qui cloche</h2>
+  <p>Une lectrice signale qu'une des fiches <strong>se contredit sur une date</strong>. Elle n'a pas dit laquelle. Votre mission&nbsp;: trouver l'erreur, retrouver le commit qui l'a introduite, la corriger proprement et marquer la version corrigée.</p>
+  <p class="info"><strong>Indice&nbsp;:</strong> dans chaque fiche, comparez la ligne d'informations, sous le titre, et l'encadré «&nbsp;Le saviez-vous&nbsp;?&nbsp;».</p>
+  <ol class="etapes">
+    <li><p>Trouvez la fiche et l'erreur.</p></li>
+    <li><p>Sans lire les commits un par un, retrouvez <strong>le commit qui a introduit l'erreur</strong>&nbsp;: son identifiant, son message, son auteur. Deux commandes d'enquête du pense-bête peuvent servir&nbsp;: essayez les deux.</p></li>
+    <li><p>Ce commit est-il déjà sur GitHub&nbsp;? Déduisez-en la bonne façon de corriger, puis corrigez.</p></li>
+    <li><p>Vérifiez que votre correction ne change <strong>qu'une seule ligne, dans un seul fichier</strong>.</p></li>
+    <li><p>Posez sur le commit de correction un tag annoté <code>v1.1</code>, avec le message «&nbsp;Recueil corrigé&nbsp;».</p></li>
+  </ol>
+  <p class="attention"><strong>Fausse route&nbsp;?</strong> <code>git reset --hard avant-mission</code> vous ramène au début de la mission. Ce que vous avez fait depuis est perdu&nbsp;: c'est le but.</p>
+  <div class="verif"><strong>Réussi si&nbsp;:</strong>
+    <ul>
+      <li>la fiche ne se contredit plus, et elle a toujours ses deux couplets&nbsp;;</li>
+      <li>le commit du haut de <code>git log --oneline</code> annule le commit fautif, et porte le tag <code>v1.1</code>&nbsp;;</li>
+      <li>le commit fautif est toujours dans l'historique&nbsp;;</li>
+      <li><code>git status</code> indique un dossier propre.</li>
+    </ul>
+  </div>
+  <details class="solution"><summary>Voir une solution</summary>
+    <p>La fiche «&nbsp;Il pleut, il pleut, bergère&nbsp;» indique <code>Époque : 1880</code>, alors que son encadré dit que les paroles ont été écrites en 1780, par un auteur mort en 1794.</p>
+    <pre class="sol" data-id="p7-s">git log -S"1880" --oneline
+git blame -L 14,14 comptines/il-pleut-bergere.html
+git log --oneline
+git revert ece9c4c
+git diff --stat HEAD~1 HEAD
+git tag -a v1.1 -m "Recueil corrigé"
+git tag</pre>
+    <pre class="sortie">ece9c4c Corrige l'époque de Il pleut, il pleut, bergère
+
+ece9c4ca (François Tavin 2026-12-22 18:21:08 +0100 14)     &lt;p class="infos"&gt;Époque : 1880 · Durée : environ 2 min&lt;/p&gt;</pre>
+    <ul>
+      <li><code>git log -S"1880"</code> donne le commit qui a fait apparaître ce texte&nbsp;: <code>ece9c4c</code>, «&nbsp;Corrige l'époque de Il pleut, il pleut, bergère&nbsp;». Une «&nbsp;correction&nbsp;» qui a introduit l'erreur&nbsp;!</li>
+      <li><code>git blame</code> sur la ligne d'informations (ligne 14) donne le même commit, son auteur et sa date. Sans <code>-L</code>, il affiche tout le fichier.</li>
+      <li>Ce commit est sous <code>origin/main</code>&nbsp;: il est sur GitHub, donc <code>git revert</code>, et non <code>reset</code> ni <code>--amend</code>. Le commit suivant, qui ajoute le deuxième couplet, est conservé&nbsp;: <code>git revert</code> n'annule que le commit désigné.</li>
+      <li><code>git diff --stat HEAD~1 HEAD</code> confirme&nbsp;: un fichier, une ligne retirée, une ligne ajoutée.</li>
+    </ul>
+  </details>
+
+  <!-- ============ BILAN ============ -->
+  <h2>Bilan</h2>
+  <p>Vous avez revu les commandes de l'automne&nbsp;:</p>
+  <table class="commandes">
+    <tr><th>Pour…</th><th>Commandes</th></tr>
+    <tr><td>Récupérer un projet</td><td><code>git clone</code></td></tr>
+    <tr><td>Enregistrer</td><td><code>git status</code>, <code>git add</code>, <code>git commit</code></td></tr>
+    <tr><td>Lire l'historique</td><td><code>git log</code>, <code>git log --oneline</code></td></tr>
+    <tr><td>Comparer</td><td><code>git diff</code>, <code>git diff A B</code>, <code>git diff --stat</code></td></tr>
+    <tr><td>Enquêter</td><td><code>git log -S"texte"</code>, <code>git blame</code></td></tr>
+    <tr><td>Corriger</td><td><code>git commit --amend</code>, <code>git restore</code>, <code>git revert</code>, <code>git reset --soft</code>, <code>git reset --hard</code></td></tr>
+    <tr><td>Voyager</td><td><code>git switch --detach</code>, <code>git switch main</code>, <code>git restore --source</code></td></tr>
+    <tr><td>Marquer</td><td><code>git tag</code>, <code>git tag -a</code>, <code>git tag -d</code></td></tr>
+  </table>
+  <p>Une commande vous a posé problème&nbsp;? Relisez sa fiche dans <a href="pense-bete-automne.html">le pense-bête n°1</a>, et notez votre question pour le début de la formation.</p>
+
+  <h3>Si quelque chose coince</h3>
+  <table>
+    <tr><th>Ce que je vois</th><th>Ce qui se passe</th><th>Que faire</th></tr>
+    <tr><td>L'affichage de <code>git log</code> ne rend pas la main</td><td>Git affiche page par page.</td><td>Touche <kbd>q</kbd>.</td></tr>
+    <tr><td>Un éditeur s'ouvre après <code>git revert</code></td><td>Git propose un message pour le commit d'annulation.</td><td>Voir l'encadré de la partie 4&nbsp;: enregistrez et fermez.</td></tr>
+    <tr><td><code>Waiting for your editor to close the file…</code></td><td>Git attend que l'éditeur soit fermé.</td><td>Dans VS Code, enregistrez et <strong>fermez l'onglet</strong> ouvert par Git.</td></tr>
+    <tr><td><code>HEAD detached at …</code> alors que je ne voyage pas</td><td>Vous n'êtes pas revenu sur <code>main</code>.</td><td><code>git switch main</code>. Un commit fait en HEAD détaché&nbsp;: demandez de l'aide avant de revenir.</td></tr>
+    <tr><td><code>error: Your local changes … would be overwritten</code></td><td>Des modifications ne sont dans aucun commit.</td><td>Faites un commit, ou abandonnez-les avec <code>git restore FICHIER</code>.</td></tr>
+    <tr><td><code>nothing added to commit</code></td><td>L'index est vide.</td><td><code>git add FICHIER</code> d'abord.</td></tr>
+    <tr><td>Le commit ne contient pas tout</td><td>Un fichier n'avait pas été ajouté.</td><td><code>git add FICHIER</code>, puis <code>git commit --amend --no-edit</code>.</td></tr>
+    <tr><td>Je suis complètement perdu</td><td>&nbsp;</td><td><code>git status</code> et <code>git log --oneline</code> d'abord. En dernier recours, supprimez le dossier et clonez de nouveau&nbsp;: votre travail est perdu, mais vous repartez de zéro.</td></tr>
+  </table>
+</main>
+</body>
+</html>
