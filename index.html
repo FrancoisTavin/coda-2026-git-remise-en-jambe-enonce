@@ -252,17 +252,17 @@ git status</pre>
   <ol class="etapes">
     <li><p>Affichez l'historique complet&nbsp;:</p>
       <pre class="cmd" data-id="p2-a">git log</pre>
-      <pre class="sortie">commit 65c950650ea66f92a8a57a59db8ef45d5c1996dc (HEAD -&gt; main)
+      <pre class="sortie">commit ec03d3ae1321ca63a3e4dd2fc86deb34a0bc19ee (HEAD -&gt; main)
 Author: Prénom Nom &lt;prenom.nom@example.org&gt;
-Date:   Tue Dec 22 19:19:41 2026 +0000
+Date:   Tue Dec 22 19:27:19 2026 +0000
 
     Ajoute l'encadré de Une souris verte
 …</pre>
       <p>Le plus récent est en haut&nbsp;: c'est votre dernier commit, avec votre nom. Faites défiler avec les flèches, et quittez avec <kbd>q</kbd>.</p></li>
     <li><p>Affichez la version courte, une ligne par commit&nbsp;:</p>
       <pre class="cmd" data-id="p2-b">git log --oneline</pre>
-      <pre class="sortie graphe-texte">65c9506 (HEAD -&gt; main) Ajoute l'encadré de Une souris verte
-d4be50e Ajoute Une souris verte
+      <pre class="sortie graphe-texte">ec03d3a (HEAD -&gt; main) Ajoute l'encadré de Une souris verte
+87f4c33 Ajoute Une souris verte
 3e1d35f (origin/main, origin/HEAD) Simplifie le README
 0059b28 Ajoute le deuxième couplet de Il pleut, il pleut, bergère
 ece9c4c Corrige l'époque de Il pleut, il pleut, bergère
@@ -519,7 +519,7 @@ git diff HEAD~1 HEAD</pre>
       Les musiciens font comme ça,&lt;br&gt;
       Et puis encore comme ça.
     &lt;/p&gt;</pre>
-      <p>Finalement, un seul commit aurait suffi. <strong>Sans rien retaper</strong>, remplacez ces deux commits par un seul, avec le message «&nbsp;Ajoute deux couplets à Sur le pont d'Avignon&nbsp;».</p></li>
+      <p>Finalement, un seul commit aurait suffi. Remplacez ces deux commits par un seul, avec le message «&nbsp;Ajoute deux couplets à Sur le pont d'Avignon&nbsp;», <strong>uniquement avec des commandes Git&nbsp;: vous ne devez pas modifier le fichier dans VS Code.</strong></p></li>
     <li><p><strong>Un essai raté.</strong> Dans <code>style.css</code>, remplacez la couleur <code>#263a66</code> par <code>#000000</code> et faites un commit «&nbsp;Essai : bandeau noir&nbsp;». C'est laid&nbsp;: faites disparaître ce commit et la modification, comme s'il n'avait jamais existé.</p></li>
     <li><p><strong>Question&nbsp;:</strong> pour la police manuscrite, pourquoi n'aurait-il pas fallu utiliser <code>git reset --hard</code>&nbsp;?</p></li>
   </ol>
