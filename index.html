@@ -252,17 +252,17 @@ git status</pre>
   <ol class="etapes">
     <li><p>Affichez l'historique complet&nbsp;:</p>
       <pre class="cmd" data-id="p2-a">git log</pre>
-      <pre class="sortie">commit 2e8afc0f9474e7c28e9263cd74f30ea2f4d864dc (HEAD -&gt; main)
+      <pre class="sortie">commit 95cee9691ff35be9f8c1488d9977a446c57a20a2 (HEAD -&gt; main)
 Author: Prénom Nom &lt;prenom.nom@example.org&gt;
-Date:   Tue Dec 22 15:54:55 2026 +0000
+Date:   Tue Dec 22 18:44:43 2026 +0000
 
     Ajoute l'encadré de Une souris verte
 …</pre>
       <p>Le plus récent est en haut&nbsp;: c'est votre dernier commit, avec votre nom. Faites défiler avec les flèches, et quittez avec <kbd>q</kbd>.</p></li>
     <li><p>Affichez la version courte, une ligne par commit&nbsp;:</p>
       <pre class="cmd" data-id="p2-b">git log --oneline</pre>
-      <pre class="sortie graphe-texte">2e8afc0 (HEAD -&gt; main) Ajoute l'encadré de Une souris verte
-70e2a55 Ajoute Une souris verte
+      <pre class="sortie graphe-texte">95cee96 (HEAD -&gt; main) Ajoute l'encadré de Une souris verte
+2cc51c9 Ajoute Une souris verte
 3e1d35f (origin/main, origin/HEAD) Simplifie le README
 0059b28 Ajoute le deuxième couplet de Il pleut, il pleut, bergère
 ece9c4c Corrige l'époque de Il pleut, il pleut, bergère
@@ -403,7 +403,7 @@ git diff --stat 9f04e85 b2c233a</pre>
     </div>
     <div class="fiche">
       <h3><code>git restore FICHIER</code> <span class="risque danger">✕</span></h3>
-      <p>Abandonne les modifications d'un fichier qui ne sont dans aucun commit.</p>
+      <p>Remet un fichier dans l'état du dernier commit (ou de la dernière version ajoutée avec <code>git add</code>). Les modifications faites depuis sont perdues.</p>
       <div class="schema"><svg viewBox="0 0 330 100" style="max-width:330px" role="img" aria-label="Restore : le fichier du dossier de travail est remplacé par sa version du dernier commit. Les modifications non commitées sont perdues."><rect class="zone" x="6" y="22" width="136" height="54" rx="8"/><text class="t-moyen t-gras" x="74" y="46" text-anchor="middle">Dernier commit</text><text class="t-petit t-gris" x="74" y="64" text-anchor="middle">version enregistrée</text><rect class="zone" x="188" y="22" width="136" height="54" rx="8"/><text class="t-moyen t-gras" x="256" y="46" text-anchor="middle">Votre fichier</text><text class="t-petit t-rouge" x="256" y="64" text-anchor="middle">modifications perdues</text><line class="fleche" x1="144" y1="49" x2="185" y2="49" marker-end="url(#pointe)"/><text class="t-petit t-gris" x="18" y="94">Le fichier revient à la version du dernier commit.</text></svg></div>
     </div>
     <div class="fiche">
