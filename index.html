@@ -76,8 +76,7 @@ git config --global user.email</pre>
 git config --global user.email "VOTRE-ADRESSE"</pre></li>
     <li><p>Dans le terminal, placez-vous dans votre dossier de travail, puis clonez le recueil&nbsp;:</p>
       <pre class="cmd" data-id="p0-clone">git clone https://github.com/FrancoisTavin/coda-2026-git-remise-en-jambe.git
-cd coda-2026-git-remise-en-jambe</pre>
-      <p class="info"><strong>Pas de fork ici.</strong> Un fork ne sert que si l'on veut renvoyer son travail sur GitHub&nbsp;; dans cette remise en jambe, vous gardez tout sur votre machine.</p></li>
+cd coda-2026-git-remise-en-jambe</pre></li>
     <li><p>Regardez où vous en êtes&nbsp;:</p>
       <pre class="cmd" data-id="p0-status">git status</pre>
       <pre class="sortie">On branch main
@@ -253,18 +252,19 @@ git status</pre>
   <ol class="etapes">
     <li><p>Affichez l'historique complet&nbsp;:</p>
       <pre class="cmd" data-id="p2-a">git log</pre>
-      <pre class="sortie">commit 8c226f51c83cab4b9a8ea683208bbab283aadef2 (HEAD -&gt; main)
+      <pre class="sortie">commit 2e8afc0f9474e7c28e9263cd74f30ea2f4d864dc (HEAD -&gt; main)
 Author: Prénom Nom &lt;prenom.nom@example.org&gt;
-Date:   Tue Dec 22 15:32:17 2026 +0000
+Date:   Tue Dec 22 15:54:55 2026 +0000
 
     Ajoute l'encadré de Une souris verte
 …</pre>
       <p>Le plus récent est en haut&nbsp;: c'est votre dernier commit, avec votre nom. Faites défiler avec les flèches, et quittez avec <kbd>q</kbd>.</p></li>
     <li><p>Affichez la version courte, une ligne par commit&nbsp;:</p>
       <pre class="cmd" data-id="p2-b">git log --oneline</pre>
-      <pre class="sortie graphe-texte">8c226f5 (HEAD -&gt; main) Ajoute l'encadré de Une souris verte
-4a15957 Ajoute Une souris verte
-0059b28 (origin/main, origin/HEAD) Ajoute le deuxième couplet de Il pleut, il pleut, bergère
+      <pre class="sortie graphe-texte">2e8afc0 (HEAD -&gt; main) Ajoute l'encadré de Une souris verte
+70e2a55 Ajoute Une souris verte
+3e1d35f (origin/main, origin/HEAD) Simplifie le README
+0059b28 Ajoute le deuxième couplet de Il pleut, il pleut, bergère
 ece9c4c Corrige l'époque de Il pleut, il pleut, bergère
 9d35379 Raccourcit l'encadré de Ah ! vous dirai-je, maman
 8b7b9b8 Choisit une police manuscrite pour les titres
@@ -286,13 +286,13 @@ b6a3c14 Initial commit</pre>
   <ol class="etapes">
     <li><p>Qui a ajouté la comptine «&nbsp;Frère Jacques&nbsp;», et quel jour&nbsp;?</p></li>
     <li><p>Combien de commits sont venus de GitHub avec le clone&nbsp;? Lequel est le plus ancien&nbsp;?</p></li>
-    <li><p>Quel est le message du commit <code>HEAD~4</code>&nbsp;?</p></li>
+    <li><p>Quel est le message du commit <code>HEAD~5</code>&nbsp;?</p></li>
   </ol>
   <details class="solution"><summary>Voir une solution</summary>
     <ol>
       <li>François Tavin, le 22 décembre 2026. Dans <code>git log</code>, ce sont les lignes <code>Author</code> et <code>Date</code> de ce commit.</li>
-      <li>14 commits&nbsp;: tous ceux de <code>origin/main</code> et en dessous. Le plus ancien, tout en bas, est «&nbsp;Initial commit&nbsp;».</li>
-      <li>«&nbsp;Raccourcit l'encadré de Ah ! vous dirai-je, maman&nbsp;»&nbsp;: on compte quatre commits sous <code>HEAD</code>, qui est le commit du haut.</li>
+      <li>15 commits&nbsp;: tous ceux de <code>origin/main</code> et en dessous. Le plus ancien, tout en bas, est «&nbsp;Initial commit&nbsp;».</li>
+      <li>«&nbsp;Raccourcit l'encadré de Ah ! vous dirai-je, maman&nbsp;»&nbsp;: on compte cinq commits sous <code>HEAD</code>, qui est le commit du haut.</li>
     </ol>
   </details>
 
